@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "alongmyroute": {
+      "type": "streamable-http",
+      "url": "https://api.alongmyroute.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.alongmyroute.com/api/mcp/auth/authorize",
+            "tokenUrl": "https://auth.alongmyroute.com/api/mcp/auth/token",
+            "registrationUrl": "https://auth.alongmyroute.com/api/mcp/auth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

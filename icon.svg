@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>alongmyroute</title>
+  <!-- The app icon: a brochure map. Land, a patch of forest, water, and the road ahead in map brown. -->
+  <rect width="1024" height="1024" fill="#DDE5C6"/>
+  <path d="M0 0H520C560 150 470 250 330 290C190 330 90 430 0 470Z" fill="#B5CB94"/>
+  <path d="M1024 620C900 640 820 720 800 830C785 910 720 980 640 1024H1024Z" fill="#9CC3D8"/>
+  <path d="M250 800C250 590 600 650 540 450C500 320 740 330 774 224" fill="none" stroke="#FFFFFF" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 800C250 590 600 650 540 450C500 320 740 330 774 224" fill="none" stroke="#7A3E12" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="250" cy="800" r="74" fill="#FFFFFF" stroke="#111210" stroke-width="34"/>
+  <circle cx="774" cy="224" r="92" fill="#111210"/>
+  <circle cx="774" cy="224" r="34" fill="#FFFFFF"/>
+</svg>

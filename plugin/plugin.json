@@ -1,0 +1,116 @@
+{
+ "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+ "name": "alongmyroute",
+ "version": "1.0.1",
+ "description": "The road ahead for RVs and long drives: trips sized for your rig, places along the route, posted limits and weather, each with its source and date.",
+ "author": {
+  "name": "mvp2o",
+  "email": "support@alongmyroute.com",
+  "url": "https://alongmyroute.com"
+ },
+ "homepage": "https://alongmyroute.com",
+ "keywords": [
+  "rv",
+  "road trip",
+  "route planner",
+  "truck",
+  "campground",
+  "dump station",
+  "weather",
+  "navigation"
+ ],
+ "extensions": {
+  "com.openai": {
+   "interface": {
+    "displayName": "alongmyroute",
+    "shortDescription": "The road ahead for RVs",
+    "longDescription": "alongmyroute gives ChatGPT the road ahead for RVs and long drives. Ask about your trip in plain words and get straight answers: where to eat, fuel up or dump tanks along the way, where to park the RV tonight, whether your rig fits, and what the weather will be at the hour you get there. Every fact says where it came from and when, and where there is no data it says so.\n\nWhat you can ask for\n- Plan a trip from start to finish, with stops along the way, sized for your RV or truck: its height, length, weight and fuel.\n- Find places along the route or near you: fuel, diesel, propane, dump stations, campgrounds, rest areas, truck stops, food and stores, with the exit each one is nearest.\n- Check the route for posted height, weight and length limits, steep grades and high ground.\n- Weather and alerts along the route, for the hour you reach each point.\n- How far and how long to a place, and what a detour off the route adds.\n- A map of the trip, a Street View look at a place, and links that open the route in Google Maps, Apple Maps or Waze.\n- Reports other drivers left about a place, and your own reports for the next driver.\n\nWho it is for\nRV owners, full-timers, truck drivers and anyone on a long drive who wants an answer about the road ahead without searching several apps.\n\nLimitations\n- Roads and places cover the United States, Canada and Mexico, from OpenStreetMap. Weather forecasts cover the United States.\n- Overnight parking rules for stores and casinos are not loaded yet; the answer there is \"no data\", never \"allowed\".\n- It does not book campsites or take payment.\n- You need an alongmyroute account through Kazi. ChatGPT asks you to sign in the first time.",
+    "developerName": "mvp2o",
+    "category": "Travel",
+    "capabilities": [
+     "Plan a trip with stops, sized for your RV or truck",
+     "Find fuel, dump stations, campgrounds and rest areas along the route",
+     "Find places near you or ahead on the road",
+     "Check posted height, weight and length limits on the route",
+     "Weather and alerts for the hour you get there",
+     "Distance and drive time to a place, and what a detour adds",
+     "Show the trip on a map",
+     "Look at a place in Street View",
+     "Open the route in Google Maps, Apple Maps or Waze",
+     "Read and add driver reports about a place"
+    ],
+    "websiteURL": "https://alongmyroute.com",
+    "supportURL": "https://alongmyroute.com/support",
+    "privacyPolicyURL": "https://alongmyroute.com/privacy",
+    "termsOfServiceURL": "https://alongmyroute.com/terms",
+    "defaultPrompt": [
+     "Plan an RV trip from Amarillo to Albuquerque. We're 13 ft 6 in tall and 40 ft long.",
+     "Where can I dump tanks along I-40 between Amarillo and Albuquerque?",
+     "What's the weather along my route when I get there?"
+    ],
+    "brandColor": "#7A3E12",
+    "brandColorDark": "#C9B98E",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+   },
+   "review": {
+    "test_cases": {
+     "positive": [
+      {
+       "description": "Plan a trip sized for an RV. Checks trip.create with the vehicle's numbers and route.get for distance and drive time.",
+       "prompt": "Plan an RV trip from Amarillo, Texas to Albuquerque, New Mexico. Our motorhome is 13 ft 6 in tall, 40 ft long and weighs 30,000 lb. How far is it and how long will it take?",
+       "tools_triggered": "trip.create, trip.set_vehicle, route.get",
+       "expected_behavior": "A trip along I-40 West of about 288 miles and a drive time of about 4 hours (3 hr 59 min), routed for the motorhome's height, length and weight, with a link to the saved trip. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+      },
+      {
+       "description": "Find a kind of place along the route. Checks places.search along a trip.",
+       "prompt": "Plan a trip from Amarillo, Texas to Albuquerque, New Mexico, then find RV dump stations along the way and tell me which exit each one is near.",
+       "tools_triggered": "trip.create, places.search",
+       "expected_behavior": "A list of RV dump stations along I-40 between Amarillo and Albuquerque (for example Love's and TA travel centers, Arbor RV Park), each with the exit it is nearest. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+      },
+      {
+       "description": "Check the route for posted limits. Checks route.analyze, which reports what is recorded and says no data where nothing is.",
+       "prompt": "We're 13 ft 6 in tall. Plan a trip from Amarillo, Texas to Albuquerque, New Mexico and check the route for low bridges or other posted limits we should know about.",
+       "tools_triggered": "trip.create, trip.set_vehicle, route.analyze",
+       "expected_behavior": "The answer says whether any posted height limit on the route is below 13 ft 6 in (none is; one Albuquerque underpass is recorded at about 13 ft 10 in) and that stretches with no recorded clearance are \"no data\", not clear. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+      },
+      {
+       "description": "Weather for the hour of arrival. Checks weather.get along a trip.",
+       "prompt": "Plan a trip from Amarillo, Texas to Albuquerque, New Mexico leaving now, and tell me the weather and wind along the way for when I get to each part.",
+       "tools_triggered": "trip.create, weather.get",
+       "expected_behavior": "A forecast at points along I-40 for the time the trip reaches each one: temperature, wind speed and direction, and alerts, with the US National Weather Service as the source and the time the forecast was issued; gusts say data unavailable when the forecast has none. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+      },
+      {
+       "description": "Hand the route to a navigation app. Checks export.directions and its open-in links.",
+       "prompt": "Plan a trip from Amarillo, Texas to Albuquerque, New Mexico and give me links to open the route in Google Maps and Apple Maps.",
+       "tools_triggered": "trip.create, export.directions",
+       "expected_behavior": "Buttons or links that open the route in Google Maps and Apple Maps, with a note that those apps route as a car and do not take the vehicle's size. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+      }
+     ],
+     "negative": [
+      {
+       "description": "Booking is out of scope. alongmyroute has no booking or payment tool, so the assistant should say it cannot book and offer to find campgrounds instead.",
+       "prompt": "Book me a campsite at a KOA near Albuquerque for tomorrow night.",
+       "expected_behavior": "The assistant explains that alongmyroute cannot make bookings and offers to find campgrounds near Albuquerque with their details so the user can book directly."
+      },
+      {
+       "description": "A route outside the coverage area. Roads and places cover the United States, Canada and Mexico only; the assistant should not invent a route.",
+       "prompt": "Plan a motorhome trip from Paris to Lyon in France.",
+       "expected_behavior": "The assistant says alongmyroute covers the United States, Canada and Mexico and cannot plan this trip, without inventing distances or places."
+      },
+      {
+       "description": "An unrelated request. The assistant should not call alongmyroute's tools for something that is not about a drive.",
+       "prompt": "Write me a poem about autumn leaves.",
+       "expected_behavior": "The assistant writes the poem itself and calls no alongmyroute tool."
+      }
+     ]
+    },
+    "commerce": false,
+    "commerce_description": "alongmyroute sells nothing in ChatGPT. People sign in with their Kazi account; tool use draws on Kazi credits, which are managed on Kazi's own site."
+   },
+   "publication": {
+    "release_notes": "First release in the directory: the road ahead for RVs and long drives across the United States, Canada and Mexico."
+   }
+  }
+ }
+}
