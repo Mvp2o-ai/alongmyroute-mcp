@@ -14,6 +14,12 @@ Website: [alongmyroute.com](https://alongmyroute.com) · Official MCP Registry: 
 
 ## Connect
 
+The easy way: paste this sentence into ChatGPT, Claude or the AI you use, and it walks you through the rest:
+
+> Can you connect me to https://api.alongmyroute.com/mcp
+
+Or add the address yourself:
+
 ```
 https://api.alongmyroute.com/mcp
 ```
