@@ -54,11 +54,16 @@ Listing the tools needs no sign-in; calling them signs you in with a Kazi accoun
 | `trip.set_vehicle` | Sets length, height, width, weight and whether it carries propane. |
 | `trip.set_routing` | Sets what the route avoids: tolls, ferries, unpaved roads, motorways. |
 | `trip.batch` | Makes several changes to a trip at once, all or nothing. |
+| `vehicle.set` | Saves one of your vehicles under your own name for it, with the numbers you give: length, height, width, weight, axle weight, propane, goods. |
+| `vehicle.list` | Your saved vehicles, each with the numbers not given yet. |
+| `vehicle.remove` | Removes a saved vehicle; trips already made keep its numbers. |
+| `vehicle.decline` | Records that you'd rather not say what you drive; trips then route as a car. |
 | `stop.add` | Adds stops, each at a named place in the order. |
 | `stop.set` | Changes a stop: where it is, how long you stay, a note. |
 | `stop.move` | Moves a stop earlier or later. |
 | `stop.remove` | Takes stops off the trip. |
 | `route.get` | Distance and drive time for each leg, with arrival times at each stop. |
+| `route.distance` | Distance and drive time by road from one place to others. |
 | `route.locate` | Finds a spot on the trip: where the phone is, or “30 miles on from here”. |
 | `route.detour` | What it takes to leave the road for a place and come back: the exit, extra time, the turns, any U-turn, the narrowest road and posted limits on the way. |
 | `route.show` | Shows you the route as a map, with your stops and the places your AI names. |
@@ -75,6 +80,11 @@ Listing the tools needs no sign-in; calling them signs you in with a Kazi accoun
 | `reports.block` | Hides every report from that report’s author, for you. |
 | `weather.get` | The forecast at a point and time: wind, gusts, rain, snow and alerts. |
 | `area.reach` | Everywhere you can reach within a drive time or a distance. |
+| `nav.start` | Starts turn-by-turn navigation in your phone app for one leg of a trip, routed for its vehicle. |
+| `nav.reroute` | Routes a navigation again from where the vehicle is now. |
+| `nav.copilot` | Turns Copilot mode on or off: your AI hears each event as you drive (an exit ahead, arrival, leaving the route). |
+| `nav.get` | The navigation in progress. |
+| `nav.stop` | Ends a navigation. |
 | `render.map` | A map picture of the trip or an area for your AI to look at. |
 | `render.aerial` | An overhead photo of a place, with its scale and the photo’s date. |
 | `render.street` | Street-level photos near a place, each with its date and direction. |
