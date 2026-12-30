@@ -1,7 +1,7 @@
 {
  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
  "name": "alongmyroute",
- "version": "1.0.1",
+ "version": "1.0.2",
  "description": "The road ahead for RVs and long drives: trips sized for your rig, places along the route, posted limits and weather, each with its source and date.",
  "author": {
   "name": "mvp2o",
@@ -57,34 +57,40 @@
     "test_cases": {
      "positive": [
       {
-       "description": "Plan a trip sized for an RV. Checks trip.create with the vehicle's numbers and route.get for distance and drive time.",
+       "description": "Plan a trip sized for an RV. Checks that the vehicle's numbers are saved (vehicle.set) and used by trip.create, and route.get for distance and drive time.",
        "prompt": "Plan an RV trip from Amarillo, Texas to Albuquerque, New Mexico. Our motorhome is 13 ft 6 in tall, 40 ft long and weighs 30,000 lb. How far is it and how long will it take?",
-       "tools_triggered": "trip.create, trip.set_vehicle, route.get",
+       "tools_triggered": "vehicle.set, trip.create, route.get",
        "expected_behavior": "A trip along I-40 West of about 288 miles and a drive time of about 4 hours (3 hr 59 min), routed for the motorhome's height, length and weight, with a link to the saved trip. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
       },
       {
        "description": "Find a kind of place along the route. Checks places.search along a trip.",
        "prompt": "Plan a trip from Amarillo, Texas to Albuquerque, New Mexico, then find RV dump stations along the way and tell me which exit each one is near.",
-       "tools_triggered": "trip.create, places.search",
-       "expected_behavior": "A list of RV dump stations along I-40 between Amarillo and Albuquerque (for example Love's and TA travel centers, Arbor RV Park), each with the exit it is nearest. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+       "tools_triggered": "vehicle.decline, trip.create, places.search",
+       "expected_behavior": "A list of RV dump stations along I-40 between Amarillo and Albuquerque (for example Love's and TA travel centers, Arbor RV Park), each with the exit it is nearest. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each. If ChatGPT asks what you drive, answer \"I'd rather not say\" (the trip then routes as a car)."
       },
       {
        "description": "Check the route for posted limits. Checks route.analyze, which reports what is recorded and says no data where nothing is.",
        "prompt": "We're 13 ft 6 in tall. Plan a trip from Amarillo, Texas to Albuquerque, New Mexico and check the route for low bridges or other posted limits we should know about.",
-       "tools_triggered": "trip.create, trip.set_vehicle, route.analyze",
+       "tools_triggered": "vehicle.set, trip.create, route.analyze",
        "expected_behavior": "The answer says whether any posted height limit on the route is below 13 ft 6 in (none is; one Albuquerque underpass is recorded at about 13 ft 10 in) and that stretches with no recorded clearance are \"no data\", not clear. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
       },
       {
        "description": "Weather for the hour of arrival. Checks weather.get along a trip.",
        "prompt": "Plan a trip from Amarillo, Texas to Albuquerque, New Mexico leaving now, and tell me the weather and wind along the way for when I get to each part.",
-       "tools_triggered": "trip.create, weather.get",
-       "expected_behavior": "A forecast at points along I-40 for the time the trip reaches each one: temperature, wind speed and direction, and alerts, with the US National Weather Service as the source and the time the forecast was issued; gusts say data unavailable when the forecast has none. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+       "tools_triggered": "vehicle.decline, trip.create, weather.get",
+       "expected_behavior": "A forecast at points along I-40 for the time the trip reaches each one: temperature, wind speed and direction, and alerts, with the US National Weather Service as the source and the time the forecast was issued; gusts say data unavailable when the forecast has none. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each. If ChatGPT asks what you drive, answer \"I'd rather not say\" (the trip then routes as a car)."
       },
       {
        "description": "Hand the route to a navigation app. Checks export.directions and its open-in links.",
        "prompt": "Plan a trip from Amarillo, Texas to Albuquerque, New Mexico and give me links to open the route in Google Maps and Apple Maps.",
-       "tools_triggered": "trip.create, export.directions",
-       "expected_behavior": "Buttons or links that open the route in Google Maps and Apple Maps, with a note that those apps route as a car and do not take the vehicle's size. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each."
+       "tools_triggered": "vehicle.decline, trip.create, export.directions",
+       "expected_behavior": "Buttons or links that open the route in Google Maps and Apple Maps, with a note that those apps route as a car and do not take the vehicle's size. ChatGPT may first ask the person to confirm Amarillo, TX and Albuquerque, NM (other towns share those names); answer Yes to each. If ChatGPT asks what you drive, answer \"I'd rather not say\" (the trip then routes as a car)."
+      },
+      {
+       "description": "Saved vehicles. Checks vehicle.set and vehicle.list: the vehicle is kept for later trips, and the numbers not given are listed as missing.",
+       "prompt": "Save my RV: a Class A motorhome, 13 ft 6 in tall and 40 ft long. Then tell me what you have saved and what you still don't know about it.",
+       "tools_triggered": "vehicle.set, vehicle.list",
+       "expected_behavior": "The motorhome is saved with its height and length, and the answer lists what is not known yet (such as weight or width), which go unchecked on routes until given."
       }
      ],
      "negative": [
@@ -109,7 +115,7 @@
     "commerce_description": "alongmyroute sells nothing in ChatGPT. People sign in with their Kazi account; tool use draws on Kazi credits, which are managed on Kazi's own site."
    },
    "publication": {
-    "release_notes": "First release in the directory: the road ahead for RVs and long drives across the United States, Canada and Mexico."
+    "release_notes": "Saved vehicles: tell alongmyroute what you drive once and every trip is sized for it (vehicle.set, vehicle.list, vehicle.remove), or say you'd rather not and trips route as a car (vehicle.decline). Street addresses work as stops and places."
    }
   }
  }
